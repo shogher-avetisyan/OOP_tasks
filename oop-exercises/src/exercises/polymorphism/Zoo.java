@@ -1,6 +1,8 @@
 package exercises.polymorphism;
 
 import java.util.List;
+import java.util.ArrayList;
+
 
 /**
  * ՎԱՐԺՈՒԹՅՈՒՆ 3. Տարբեր կենդանիների մշակում ԲԱԶՄԱՅԻՆ ԴԱՍԻ հղումներով։
@@ -23,7 +25,11 @@ public final class Zoo {
      * Օրինակ.  chorus([Dog, Cat, Duck]) -> "Woof, Meow, Quack"
      */
     public static String chorus(List<Animal> animals) {
-        // TODO POL-3: Իրականացրու և ջնջիր հետևյալ տողը
-        throw new UnsupportedOperationException("TODO POL-3: chorus");
+        List<String> sounds = new ArrayList<>();
+        for (Animal animal : animals) {
+            sounds.add(animal.sound());
+        }
+        return String.join(", ", sounds);
+
     }
 }

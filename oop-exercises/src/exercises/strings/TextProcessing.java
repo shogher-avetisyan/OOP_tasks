@@ -19,8 +19,9 @@ public final class TextProcessing {
      * Օրինակներ.  isPalindrome("Level") -> true     isPalindrome("Java") -> false     isPalindrome("a") -> true
      */
     public static boolean isPalindrome(String word) {
-        // TODO STR-2: Իրականացրու և ջնջիր հետևյալ տողը
-        throw new UnsupportedOperationException("TODO STR-2: isPalindrome");
+        String lower = word.toLowerCase();
+        String reversed = new StringBuilder(lower).reverse().toString();
+        return lower.equals(reversed);
     }
 
     /**
@@ -32,7 +33,12 @@ public final class TextProcessing {
      * Օրինակներ.  countVowels("Hello World") -> 3     countVowels("xyz") -> 0     countVowels("") -> 0
      */
     public static int countVowels(String text) {
-        // TODO STR-3: Իրականացրու և ջնջիր հետևյալ տողը
-        throw new UnsupportedOperationException("TODO STR-3: countVowels");
+        int count = 0;
+        for (char c : text.toLowerCase().toCharArray()) {
+            if ("aeiou".indexOf(c) >= 0) {
+                count++;
+            }
+        }
+        return count;
     }
 }

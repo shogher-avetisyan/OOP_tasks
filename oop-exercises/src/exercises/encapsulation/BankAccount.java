@@ -30,8 +30,11 @@ public class BankAccount {
      * Օրինակ.  մնացորդ 1000, deposit(250) -> 1250
      */
     public void deposit(long amountCents) {
-        // TODO ENC-1: Իրականացրու և ջնջիր հետևյալ տողը
-        throw new UnsupportedOperationException("TODO ENC-1: deposit");
+        if (amountCents <= 0) {
+                throw new IllegalArgumentException("Amount must be positive: " + amountCents);
+            }
+            balanceCents += amountCents;
+
     }
 
     /**
@@ -43,8 +46,13 @@ public class BankAccount {
      * Օրինակ.  մնացորդ 1000, withdraw(300) -> 700;  withdraw(1001) -> IllegalStateException (մնացորդը մնում է 1000)
      */
     public void withdraw(long amountCents) {
-        // TODO ENC-2: Իրականացրու և ջնջիր հետևյալ տողը
-        throw new UnsupportedOperationException("TODO ENC-2: withdraw");
+        if (amountCents <= 0) {
+            throw new IllegalArgumentException("Amount must be positive: " + amountCents);
+        }
+        if (amountCents > balanceCents) {
+            throw new IllegalStateException("Insufficient funds");
+        }
+        balanceCents -= amountCents;
     }
 
     public String getOwner() {
